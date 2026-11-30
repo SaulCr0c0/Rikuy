@@ -1,12 +1,22 @@
 from ultralytics import YOLO
 
 DATA = ""
-MODELO = "yolo26n.pt"
-EPOCAS = 100
-IMG = 640
 
-model = YOLO(MODELO)
 
-model.train(data=DATA, epochs=EPOCAS, imgsz=IMG)
+def main():
+    model = YOLO("yolo26n.pt")
+    model.train(
+        data=DATA,
+        epochs=100,
+        imgsz=640,
+        batch=16,
+        device=0,
+        workers=8,
+        patience=30,
+        project="rikuy_runs",
+        name="rikuy",
+    )
 
-model.val()
+
+if __name__ == "__main__":
+    main()
