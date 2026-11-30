@@ -1,0 +1,25 @@
+{
+  "106": {
+    "tipo": "Trufi",
+    "letrero_referencia": ["H. Vietnam", "Universidad", "Cancha"],
+    "pasa_por": [
+      "Hospital Vietnam",
+      "UMSS",
+      "Av. Heroinas",
+      "El Correo",
+      "Plaza 14 de Septiembre",
+      "Av. Ayacucho"
+    ]
+  },
+  "212": {
+    "tipo": "Trufi",
+    "letrero_referencia": ["Quillacollo", "Blanco Galindo", "Cancha"],
+    "pasa_por": [
+      "Quillacollo",
+      "Av. Blanco Galindo",
+      "Av. Heroinas",
+      "El Correo",
+      "La Cancha"
+    ]
+  }
+}
