@@ -1,25 +1,39 @@
 {
-  "106": {
+  "linea_205": {
     "tipo": "Trufi",
     "letrero_referencia": ["H. Vietnam", "Universidad", "Cancha"],
     "pasa_por": [
+      "Puente Huayculi",
+      "Kimbol",
+      "Colcapirua",
+      "Hospital San Juan De Dios",
+      "Farmacorp Blanco Galindo",
+      "Caja Nacional de Salud",
+      "Distribuidor Beijing",
+      "Correo",
+      "Plaza de las Banderas",
+      "Parque Vial",
       "Hospital Vietnam",
       "UMSS",
-      "Av. Heroinas",
-      "El Correo",
-      "Plaza 14 de Septiembre",
-      "Av. Ayacucho"
+      "Laguna Alalay"
     ]
   },
-  "212": {
+  "linea_sacaba": {
     "tipo": "Trufi",
-    "letrero_referencia": ["Quillacollo", "Blanco Galindo", "Cancha"],
+    "letrero_referencia": ["Sacaba", "Tranca"],
     "pasa_por": [
-      "Quillacollo",
-      "Av. Blanco Galindo",
-      "Av. Heroinas",
-      "El Correo",
-      "La Cancha"
+      "Oquendo",
+      "Cristo De la Concordia",
+      "Parque Botanico",
+      "Muyurina",
+      "Servicio Nacional de Caminos",
+      "Cruce el Castillo",
+      "Tranca Sacaba",
+      "Rio Rocha",
+      "El Abra",
+      "Carcel de el Abra",
+      "Sacaba",
+      "Plaza de Sacaba"
     ]
   }
 }
