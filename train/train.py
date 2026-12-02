@@ -1,6 +1,8 @@
+from pathlib import Path
+
 from ultralytics import YOLO
 
-DATA = ""
+DATA = Path(__file__).parent / "LineasDeTrufiCochabamba.v2i.yolo26" / "data.yaml"
 
 
 def main():
