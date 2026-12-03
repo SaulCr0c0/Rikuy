@@ -1,5 +1,4 @@
 import json
-import threading
 import tkinter as tk
 import unicodedata
 from collections import Counter, defaultdict
@@ -7,7 +6,6 @@ from pathlib import Path
 from tkinter import filedialog
 
 import cv2
-import pyttsx3
 from PIL import Image, ImageTk
 from ultralytics import YOLO
 
@@ -15,7 +13,9 @@ BASE = Path(__file__).parent
 MODELO = str(BASE.parent / "runs" / "detect" / "rikuy_runs" / "rikuy" / "weights" / "best.pt")
 CAMARA = 0
 RUTAS = BASE / "rutas_cbba.json"
-VOTOS_MIN = 5
+CONFIANZA = 0.85
+VOTOS_MIN = 8
+RATIO_MIN = 0.7
 
 model = YOLO(MODELO)
 
@@ -61,19 +61,6 @@ def destino_en_rutas(destino):
             if d in n or n in d:
                 return True
     return False
-
-
-motor = pyttsx3.init()
-turno = threading.Lock()
-
-
-def decir(texto):
-    def run():
-        with turno:
-            motor.say(texto)
-            motor.runAndWait()
-
-    threading.Thread(target=run, daemon=True).start()
 
 
 def reiniciar():
@@ -202,7 +189,7 @@ def actualizar():
             ventana.after(30, actualizar)
             return
         destino = entrada.get()
-        res = model.track(frame, persist=True, tracker="bytetrack.yaml", conf=0.6, verbose=False)[0]
+        res = model.track(frame, persist=True, tracker="bytetrack.yaml", conf=CONFIANZA, verbose=False)[0]
         for caja in res.boxes:
             if caja.id is None:
                 continue
@@ -211,19 +198,21 @@ def actualizar():
                 continue
             id = int(caja.id[0])
             clase = res.names[int(caja.cls[0])]
-            lecturas[id] = (lecturas[id] + [clase])[-20:]
-            votos = [v for v in lecturas[id] if v]
+            lecturas[id] = (lecturas[id] + [(clase, float(caja.conf[0]))])[-20:]
+            votos = [c for c, _ in lecturas[id]]
             linea = ""
             if len(votos) >= VOTOS_MIN:
-                linea = Counter(votos).most_common(1)[0][0]
+                mas_comun, n = Counter(votos).most_common(1)[0]
+                if n >= VOTOS_MIN and n / len(votos) >= RATIO_MIN:
+                    linea = mas_comun
             corto = clave(linea)
             conocida = bool(corto) and any(clave(k) == corto for k in rutas)
             p = pasa_por(linea, destino) if (conocida and destino) else None
-            color = (0, 0, 0)
-            etiqueta = f"#{id} {corto}"
-            if linea and not conocida:
-                color = (120, 120, 120)
-                etiqueta = f"#{id} ?"
+            color = (120, 120, 120)
+            etiqueta = f"#{id} ?"
+            if linea and conocida:
+                color = (0, 0, 0)
+                etiqueta = f"#{id} {corto}"
             if p:
                 color = (0, 150, 0)
             if linea and id not in registrados:
@@ -233,7 +222,6 @@ def actualizar():
                 elif p:
                     registrar(f'Se detecto un trufi {corto} y va a tu destino "{p}"')
                     estado.config(text=f"Linea {corto} — si pasa por {p}")
-                    decir(f"Linea {corto} aproximandose, si pasa por {p}")
                 elif destino:
                     registrar(f'Se detecto un trufi {corto} y no va a tu destino "{destino}"')
                     estado.config(text=f"Linea {corto} — no pasa por {destino}")
