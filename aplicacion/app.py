@@ -13,7 +13,7 @@ BASE = Path(__file__).parent
 MODELO = str(BASE.parent / "runs" / "detect" / "rikuy_runs" / "rikuy" / "weights" / "best.pt")
 CAMARA = 0
 RUTAS = BASE / "rutas_cbba.json"
-CONFIANZA = 0.85
+CONFIANZA = 0.93
 VOTOS_MIN = 8
 RATIO_MIN = 0.7
 
